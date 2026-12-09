@@ -3,4 +3,5 @@
 - **Changed:** lowercase alias lookup + whitespace cleanup; `min_years` now takes the smallest number; `dedupe` key is casefolded company+title+normalised city (URL not in key, so ?utm_ params can't create duplicates). 325 posts -> 231 unique -> 164 fresher posts.
 - **Added (backend track):** `search(jobs, city, role_contains, fresher_only=True)` in `jobfeed/feed.py` (newest first) and Flask `GET /jobs?city=&q=&fresher_only=` in `app.py`. Extra tests in `tests/test_search.py`; original tests untouched.
 - **Threw away:** no frontend page, no database, no pagination/auth. I kept the "first listing wins" rule for duplicates rather than keeping the newest one.
-- **Not done / caveats:** data has odd rows (e.g. "Senior Software Engineer" marked "Fresher"); I kept them since the rule is based on the experience field only. [Fill in: deployed or not, and what you could not do.]
+- **Not done / caveats:** data has odd rows (e.g. "Senior Software Engineer" marked "Fresher"); I kept them since the rule is based on the experience field only.
+- Deployed on Render: https://job-feed-solution-clrr.onrender.com (free plan, first load can take 30-60 seconds). Built with AI help. Did not build the frontend track, add pagination, or test on a real phone.
